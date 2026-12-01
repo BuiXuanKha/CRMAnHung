@@ -166,7 +166,7 @@ Overlay Đăng web + catalog khách gọi API. Không RAM mock theo user nháp. 
 ## 9. Extension?
 
 - [x] Không ingest Meta từ domain này. Extension CRM Messenger vẫn là `apps/extension`.
-- Addon Chrome riêng `apps/fb-poster` (**Đăng bài FB An Hưng Land**): màn đầu gọi `GET /public/posts` (bài `PUBLISHED`) và lọc tại chỗ bằng một ô tìm. Chưa đăng Facebook, chưa token Page, chưa nút xuất bản. Zip: `apps/fb-poster/release/an-hung-land-fb-poster-<version>.zip`. Header công khai lấy `version` từ `apps/fb-poster/manifest.json`.
+- Addon Chrome riêng `apps/fb-poster` (**Đăng bài FB An Hưng Land**): màn đầu gọi `GET /public/listings` và chỉ hiện lô `saleStatus` `DANG_BAN`. Ô tìm lọc tên + địa chỉ tại chỗ. Mỗi dòng mở `/mua-ban-nha-dat-huyen-nam-sach/{slug}`. Chưa đăng Facebook, chưa token Page, chưa nút xuất bản. Zip: `apps/fb-poster/release/an-hung-land-fb-poster-<version>.zip`. Header công khai lấy `version` từ `apps/fb-poster/manifest.json`.
 
 ---
 

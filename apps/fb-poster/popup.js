@@ -1,87 +1,65 @@
 import {
-  PUBLISHED_POSTS_URL,
-  categoryLabel,
-  filterPublishedPosts,
-  parsePublishedPostList,
-  postPublicUrl,
-} from './filter-posts.mjs';
+  PUBLISHED_LISTINGS_URL,
+  filterOpenListings,
+  listingPublicUrl,
+  parseOpenListings,
+} from './filter-listings.mjs';
 
 const searchInput = document.querySelector('#search');
 const statusEl = document.querySelector('#status');
 const listEl = document.querySelector('#list');
 
-let posts = [];
-
-function formatPublishedDate(iso) {
-  if (!iso) return '';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleDateString('vi-VN', {
-    day: 'numeric',
-    month: 'numeric',
-    year: 'numeric',
-  });
-}
+let listings = [];
 
 function render() {
   const query = searchInput.value;
-  const visible = filterPublishedPosts(posts, query);
+  const visible = filterOpenListings(listings, query);
   listEl.replaceChildren();
 
-  if (posts.length === 0) {
-    statusEl.textContent = 'Chưa có bài đã xuất bản.';
+  if (listings.length === 0) {
+    statusEl.textContent = 'Chưa có lô đang bán.';
     return;
   }
   if (visible.length === 0) {
-    statusEl.textContent = 'Không có bài khớp từ khóa.';
+    statusEl.textContent = 'Không có lô khớp từ khóa.';
     return;
   }
 
   statusEl.textContent = query.trim()
-    ? `${visible.length} bài khớp`
-    : `${visible.length} bài đã đăng`;
+    ? `${visible.length} lô khớp`
+    : `${visible.length} lô đang bán`;
 
-  for (const post of visible) {
+  for (const listing of visible) {
     const item = document.createElement('li');
     const link = document.createElement('a');
-    link.href = postPublicUrl(post);
+    link.href = listingPublicUrl(listing);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = post.title;
+    link.textContent = listing.title;
 
-    const meta = document.createElement('p');
-    meta.className = 'meta';
-    meta.textContent = [categoryLabel(post.category), formatPublishedDate(post.publishedAt)]
-      .filter(Boolean)
-      .join(' · ');
+    const address = document.createElement('p');
+    address.className = 'meta';
+    address.textContent = String(listing.location || '').replace(/\s+/g, ' ').trim();
 
-    item.append(link, meta);
-
-    const excerpt = String(post.excerpt || '').replace(/\s+/g, ' ').trim();
-    if (excerpt && excerpt !== post.title.trim()) {
-      const excerptEl = document.createElement('p');
-      excerptEl.className = 'excerpt';
-      excerptEl.textContent = excerpt;
-      item.append(excerptEl);
-    }
-
+    item.append(link);
+    if (address.textContent) item.append(address);
     listEl.append(item);
   }
 }
 
-async function loadPosts() {
-  statusEl.textContent = 'Đang tải bài đã đăng…';
+async function loadListings() {
+  statusEl.textContent = 'Đang tải lô đang bán…';
   try {
-    const response = await fetch(PUBLISHED_POSTS_URL);
+    const response = await fetch(PUBLISHED_LISTINGS_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    posts = parsePublishedPostList(await response.json());
+    listings = parseOpenListings(await response.json());
     render();
   } catch {
-    posts = [];
+    listings = [];
     listEl.replaceChildren();
-    statusEl.textContent = 'Không tải được danh sách bài đã đăng.';
+    statusEl.textContent = 'Không tải được danh sách lô đang bán.';
   }
 }
 
 searchInput.addEventListener('input', render);
-loadPosts();
+loadListings();

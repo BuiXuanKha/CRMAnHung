@@ -55,7 +55,7 @@ const include = [
   'popup.html',
   'popup.css',
   'popup.js',
-  'filter-posts.mjs',
+  'filter-listings.mjs',
   'README.md',
 ];
 
