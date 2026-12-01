@@ -3,6 +3,7 @@ import type { PublicGuestPost } from '@crmanhung/shared';
 import { ANHUNG_BRAND } from './brand';
 import { PublicAuthNavLink } from './public-auth-nav';
 import { PublicExtensionNavLink } from './public-extension-nav';
+import { PublicFbPosterNavLink } from './public-fb-poster-nav';
 import { PublicHotlineLink } from './public-hotline-link';
 import { sanitizeListingHtml } from './sanitize-listing-html';
 import {
@@ -49,6 +50,7 @@ export function PostArticleView({
             <nav className="ph-nav" aria-label="Menu">
               <Link href={`/${post.category}`}>{categoryLabel}</Link>
               <PublicExtensionNavLink />
+              <PublicFbPosterNavLink />
               <PublicAuthNavLink />
             </nav>
           </div>

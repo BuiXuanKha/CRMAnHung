@@ -3,6 +3,7 @@ import type { LotShareContact } from '@crmanhung/shared';
 import { ANHUNG_BRAND } from './brand';
 import { PublicAuthNavLink } from './public-auth-nav';
 import { PublicExtensionNavLink } from './public-extension-nav';
+import { PublicFbPosterNavLink } from './public-fb-poster-nav';
 import { PublicHotlineLink } from './public-hotline-link';
 import { ListingContactAside, ListingContactMobileBar, PublicCardContact } from './listing-visitor-contact';
 import {
@@ -122,6 +123,7 @@ export function ProductDetailView({
             <nav className="ph-nav" aria-label="Menu">
               <Link href={PUBLIC_LISTING_PATH}>Sản phẩm</Link>
               <PublicExtensionNavLink />
+              <PublicFbPosterNavLink />
               <PublicAuthNavLink />
             </nav>
           </div>

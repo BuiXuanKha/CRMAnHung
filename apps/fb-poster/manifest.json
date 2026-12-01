@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Đăng bài FB An Hưng Land",
+  "version": "0.1.0",
+  "description": "Xem bài đã xuất bản trên anhungland.com. Chưa đăng lên Facebook.",
+  "action": {
+    "default_title": "Đăng bài FB An Hưng Land",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": ["https://anhungland.com/*"]
+}
